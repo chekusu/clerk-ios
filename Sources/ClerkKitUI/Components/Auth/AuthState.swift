@@ -222,7 +222,7 @@ extension AuthState {
     )
   }
 
-  static func visibleSocialProviders(_ providers: [OAuthProvider], hidesAll: Bool, hidden: Set<String>) -> [OAuthProvider] {
+  nonisolated static func visibleSocialProviders(_ providers: [OAuthProvider], hidesAll: Bool, hidden: Set<String>) -> [OAuthProvider] {
     hidesAll ? [] : providers.filter { !hidden.contains($0.strategy) }
   }
 }
