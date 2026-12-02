@@ -15,6 +15,8 @@ name it shows. The sign-in logic, the Frontend API calls and ClerkKit are upstre
   `.clerkAppIcon(_:)`.
 - **The app's own social buttons.** `AuthView().hidesSocialProviders()` leaves the social buttons out, for an app that
   shows its own and opens AuthView from a "Sign in with email or phone" link.
+  `AuthView().hidesSocialProviders(["oauth_apple", "oauth_google"])` leaves out only the providers the app already
+  shows, and lists the rest above the email or phone form.
 - **A sheet that fits.** In a sheet, AuthView sizes the sheet to the screen it shows (iOS 18 and later) instead of the
   large detent.
 - **Localized errors.** The Frontend API sends its error messages in English. Common sign-in errors are shown in the

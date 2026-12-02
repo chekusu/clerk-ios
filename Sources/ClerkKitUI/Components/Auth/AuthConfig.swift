@@ -22,6 +22,8 @@ struct AuthConfig: Equatable {
 
   // chekusu fork: the app shows its own social sign-in buttons, so this view offers only the other ways in.
   var hidesSocialProviders = false
+
+  var hiddenSocialProviders: Set<String> = []
 }
 
 #endif
