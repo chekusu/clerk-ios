@@ -361,6 +361,16 @@ extension AuthView {
   public func hidesSocialProviders(_ hidden: Bool = true) -> AuthView {
     var config = config
     config.hidesSocialProviders = hidden
+    config.hiddenSocialProviders = []
+    return configured(with: config)
+  }
+
+  /// chekusu fork: leaves out only these social sign-ins (Clerk strategies such as `oauth_apple`), for an app that
+  /// shows some providers as its own buttons and the rest here, above the email and phone form.
+  public func hidesSocialProviders(_ strategies: Set<String>) -> AuthView {
+    var config = config
+    config.hidesSocialProviders = false
+    config.hiddenSocialProviders = strategies
     return configured(with: config)
   }
 

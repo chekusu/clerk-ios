@@ -18,6 +18,8 @@ final class AuthState {
 
   private(set) var hidesSocialProviders = false
 
+  private(set) var hiddenSocialProviders: Set<String> = []
+
   private(set) var hasInitialIdentifier: Bool = false
 
   private(set) var authStartIdentifierWasPrefilled: Bool = false
@@ -86,6 +88,7 @@ final class AuthState {
   func configure(_ config: AuthConfig) {
     persistsIdentifiers = config.persistsIdentifiers
     hidesSocialProviders = config.hidesSocialProviders
+    hiddenSocialProviders = config.hiddenSocialProviders
     let initialIdentifier = config.initialIdentifier
     hasInitialIdentifier = initialIdentifier?.isEmptyTrimmed == false
     authStartPhoneNumberWasPrefilled = hasInitialIdentifier && initialIdentifier?.looksLikePhoneNumber == true
@@ -209,9 +212,18 @@ extension AuthState {
 }
 
 extension AuthState {
-  /// The social providers this view offers: none when the app shows its own social sign-in.
+  /// The social providers this view offers: none when the app shows its own social sign-in, or those the app does not
+  /// already show.
   func visibleSocialProviders(_ clerk: Clerk) -> [OAuthProvider] {
-    hidesSocialProviders ? [] : (clerk.environment?.authenticatableSocialProviders ?? [])
+    Self.visibleSocialProviders(
+      clerk.environment?.authenticatableSocialProviders ?? [],
+      hidesAll: hidesSocialProviders,
+      hidden: hiddenSocialProviders
+    )
+  }
+
+  static func visibleSocialProviders(_ providers: [OAuthProvider], hidesAll: Bool, hidden: Set<String>) -> [OAuthProvider] {
+    hidesAll ? [] : providers.filter { !hidden.contains($0.strategy) }
   }
 }
 
