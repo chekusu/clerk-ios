@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/bump-javascript-expo-ios-sdk.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/checks.yml': []
+    '.github/workflows/chekusu-tag.yml': []
     '.github/workflows/code-owner-approval.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/docs.yml':

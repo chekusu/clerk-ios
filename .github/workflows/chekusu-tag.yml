@@ -1,0 +1,30 @@
+name: Tag the fork's version
+
+# SwiftPM resolves this fork by tags such as 1.7.3-chekusu.2 (FORK.md). Cloud agent sessions cannot push tags, so a
+# merge to main that changes CHEKUSU_VERSION tags that commit here, if the tag does not exist yet.
+on:
+  push:
+    branches: [main]
+    paths: ['CHEKUSU_VERSION']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.repository == 'chekusu/clerk-ios'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tag if new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(gh api "repos/${GITHUB_REPOSITORY}/contents/CHEKUSU_VERSION?ref=${GITHUB_SHA}" -H 'Accept: application/vnd.github.raw' | tr -d '[:space:]')
+          echo "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-chekusu\.[0-9]+$' || { echo "CHEKUSU_VERSION must look like 1.7.3-chekusu.2, not '${version}'"; exit 1; }
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${version}" >/dev/null 2>&1; then
+            echo "already tagged: ${version}"
+            exit 0
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/${version}" -f sha="${GITHUB_SHA}" >/dev/null
+          echo "tagged ${GITHUB_SHA} as ${version}"
