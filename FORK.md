@@ -36,6 +36,9 @@ ClerkBranding.appName = "MyApp"
 
 Tags are upstream's version plus `-chekusu.N`, for example `1.7.3-chekusu.1`. Depend on one with `exact:`.
 
+To release one, set `CHEKUSU_VERSION` to the new tag in the pull request. When it merges, the `Tag the fork's version`
+workflow tags that commit on main (agents in cloud sessions cannot push tags themselves). It can also be run by hand.
+
 ## Screenshots
 
 `.preview` is an XcodeGen harness that takes simulator screenshots of the restyled flows. The publishable keys come
